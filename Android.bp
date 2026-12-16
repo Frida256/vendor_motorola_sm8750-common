@@ -62,7 +62,7 @@ cc_prebuilt_library_shared {
                 "libbluetooth_audio_session_aidl_qti",
                 "libbluetooth_audio_session_qti",
                 "libbluetooth_audio_session_qti_2_1",
-                "vendor.qti.hardware.bluetooth.audio-V1-ndk",
+                "vendor.qti.hardware.bluetooth.audio-V2-moto-ndk",
                 "android.hardware.bluetooth.audio-impl-qti",
                 "libc++",
                 "libc",
@@ -2583,6 +2583,7 @@ cc_prebuilt_library_shared {
                 "libbinder_ndk",
                 "libfmq",
                 "liblog",
+                "vendor.qti.hardware.bluetooth.audio-V2-moto-ndk",
                 "libhidlbase",
                 "libxml2",
                 "libflatbuffers-cpp",
@@ -13646,6 +13647,32 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.bluetooth.audio-V2-moto-ndk",
+    owner: "motorola",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.bluetooth.audio-V2-moto-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.bluetooth.audio-V4-ndk",
                 "libc++",
                 "libc",
                 "libm",
